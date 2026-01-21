@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Celda en Microsoft Excel 365</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #217346 0%, #2b8856 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .intro {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+			text-align: justify;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #217346 0%, #2b8856 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 115, 70, 0.4);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #185c37 0%, #1f6b42 100%);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .component-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #217346;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .component-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .component-card h3 {
+            color: #217346;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .component-card .icon {
+            font-size: 1.2em;
+        }
+        
+        .component-image {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .component-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #217346;
+            color: #555;
+        }
+        
+        .component-card.expanded .component-details {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 1000px; }
+        }
+        
+        .component-card.expanded h3::after {
+            content: " ▼";
+            font-size: 0.8em;
+        }
+        
+        .component-card:not(.expanded) h3::after {
+            content: " ▶";
+            font-size: 0.8em;
+        }
+        
+        .tips-list {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #ffd700;
+            margin-top: 20px;
+        }
+        
+        .tips-list h3 {
+            color: #e69500;
+            margin-bottom: 15px;
+        }
+        
+        .tips-list li {
+            margin-left: 20px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        footer {
+            background: white;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #217346;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(33, 115, 70, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Introducción a Microsoft Excel 365</h1>
+            <h1>CELDA</h1>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar en la guía...">
+        </div>
+        
+        <div class="intro">
+            <h2><span class="icon">⬜</span> Definición</h2>
+            <p>
+			La celda es la unidad básica y mínima de una hoja de cálculo en Excel 365. Corresponde a la intersección entre una columna (letra) y 
+			una fila (número), y se identifica mediante su coordenada, por ejemplo: <strong>A1</strong>, <strong>B4</strong> o 
+			<strong>XFD1048576</strong>. En las celdas se almacena y manipula toda la información, como números, texto, fechas y fórmulas.
+			</p>
+            <p>
+			En Excel 365 existen <strong>16,384 columnas</strong> (de A a XFD) y <strong>1,048,576 filas</strong>. En esta guía aprenderás a 
+			insertar, eliminar, redimensionar y mover celdas, filas y columnas de forma eficiente.
+			</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('operaciones')">🛠️ Operaciones con Celdas, Filas y Columnas</button>            
+        </div>
+        
+        <div id="operaciones" class="content-section active">
+            <h2>Operaciones Principales con Celdas</h2>           
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">⬇️➡️</span> Insertar filas y columnas</h3>
+                <div class="component-details">                    
+					<p>Las nuevas filas se insertan arriba, las columnas a la izquierda de la selección.</p>
+					<p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Selecciona el encabezado de la fila/columna → pestaña Inicio → grupo Celdas → clic en el menú desplegable de Insertar → Insertar filas/columnas de hoja.</li>
+                        <li>Selecciona el encabezado de la fila/columna → clic derecho → Insertar. </li>
+						<li>Selecciona el encabezado la fila/columna → Ctrl + + (tecla Ctrl más la tecla +)</li>                      
+                    </ul>
+                    
+                    <!-- <img src="images/insertar-fila-columna.png" alt="Insertar fila y columna" class="component-image"> -->
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🗑️</span> Eliminar filas y columnas</h3>
+                <div class="component-details">
+                    <p>Las celdas adyacentes se desplazan para llenar el espacio eliminado.</p>
+					<p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Selecciona el encabezado de la fila/columna → pestaña Inicio → grupo Celdas → clic en el menú desplegable de Eliminar → Eliminar filas/columnas de hoja.</li>
+                        <li>Selecciona el encabezado de la fila/columna → clic derecho → Eliminar. </li>
+						<li>Selecciona el encabezado la fila/columna → Ctrl + - (tecla Ctrl más la tecla -)</li>       
+                    </ul>                    
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">↔️</span> Modificar el ancho de columna y alto de fila</h3>
+                <div class="component-details">
+                    <p>Coloca el cursor entre dos filas/columnas hasta que aparezca la flecha doble ↔, haz clic y arrastra.</p>
+                    <p>Para valor exacto:</p>
+                    <ul>
+                        <li>Clic derecho en el encabezado de la fila/columna → Ancho de fila/columna → escribe el valor deseado.</li>
+                        <li>Selecciona una celda de la fila/columna deseada → pestaña Inicio → grupo Celdas → Formato → Ancho de fila/columna.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🔍</span> Ajustar (autoajustar) el ancho de columna y alto de fila</h3>
+                <div class="component-details">
+					<p>Ideal para que el contenido sea completamente visible sin cortar texto.</p>
+					<br>
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Coloca el cursor entre dos filas/columnas y cuando aparezca la flecha doble ↔ haz doble clic.</li>
+                        <li>Pestaña Inicio → grupo Celdas → Formato → Autoajustar ancho de fila/columna.</li>
+						<li>Para varias filas/columnas: Selecciona varias columnas/filas → doble clic en cualquiera de los bordes (el borde es cuando aparece la flecha doble ↔)</li>                        
+                    </ul>                    
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📦</span> Insertar celdas vacías</h3>
+                <div class="component-details">
+				    <p>Permite agregar celdas dentro de una tabla desplazando las existentes.</p>
+					<br>
+					<p>Utiliza alguno de los siguientes métodos:</p>
+                    <p>1. Selecciona la celda o rango de celdas (grupo de celdas que pueden ser contiguas o no) donde quieres insertar → pestaña Inicio → grupo Celdas → clic en el menú desplegable de Insertar → Insertar celdas</p>
+                    <p>Elige:</p>
+                    <ul>
+                        <li>Desplazar celdas hacia la derecha</li>
+                        <li>Desplazar celdas hacia abajo</li>
+                        <li>Toda la fila/columna</li>
+                    </ul>                 
+					<br>
+					<p>2. Selecciona la celda o rango de celdas donde quieres insertar → clic derecho → Insertar
+					<p>Elige:</p>
+                    <ul>
+                        <li>Desplazar celdas hacia la derecha</li>
+                        <li>Desplazar celdas hacia abajo</li>
+                        <li>Toda la fila/columna</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">❌</span> Eliminar celdas</h3>
+                <div class="component-details">
+                    <p>Se pueden eliminar celdas individuales desplazando otras hacia arriba o a la izquierda.</p>
+					<br>
+					<p>Utiliza alguno de los siguientes métodos:</p>
+                    <p>1. Selecciona la celda o rango de celdas (grupo de celdas que pueden ser contiguas o no) donde quieres eliminar → pestaña Inicio → grupo Celdas → clic en el menú desplegable de Eliminar → Eliminar celdas</p>
+                    <p>Elige:</p>
+                    <ul>
+                        <li>Desplazar celdas hacia la derecha</li>
+                        <li>Desplazar celdas hacia abajo</li>
+                        <li>Toda la fila/columna</li>
+                    </ul>                 
+					<br>
+					<p>2. Selecciona la celda o rango de celdas donde quieres eliminar → clic derecho → Eliminar
+					<p>Elige:</p>
+                    <ul>
+                        <li>Desplazar celdas hacia la derecha</li>
+                        <li>Desplazar celdas hacia abajo</li>
+                        <li>Toda la fila/columna</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🖱️</span> Mover celdas seleccionadas</h3>
+                <div class="component-details">
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Selecciona la celda o rango → Ctrl + X (cortar) → selecciona destino → Ctrl + V (pegar).</li>
+                        <li>Selecciona la celda o rango → coloca el cursor sobre el borde de la selección (hasta que aparezca una flecha de cuatro puntas) → haz clic y arrastra a la nueva ubicación → suelta.</li>                      
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📏</span> Colocar una o varias celdas entre filas o columnas</h3>
+                <div class="component-details">
+					<p>Inserta uan o varias celdas y desplaza las existentes hacia abajo o derecha según el espacio necesario.</p>
+					<br>
+                    <p>Selecciona la celda o celdas → coloca el cursor sobre el borde de la selección (hasta que aparezca una flecha de cuatro puntas) → mantén presionado Shift → haz clic y arrastra a la nueva ubicación → suelta.
+                </div>
+            </div>
+            
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📄➡️📄</span> Mover celdas a otra hoja de cálculo</h3>
+                <div class="component-details">
+                    <p>Utiliza alguno de los siguientes métodos:</p>
+                    <ul>
+                        <li>Selecciona una celda o celdas → Ctrl + X → cambia a otra hoja → Ctrl + V</li>
+						<li>
+						Selecciona la celda o celdas → coloca el cursor sobre el borde de la selección (hasta que aparezca una flecha de cuatro puntas) → mantén presionado Alt → haz clic y arrastra hacia la pestaña de la hoja de destino (la hoja se activará) → suelta Alt → arrastra y suelta la celda o celdas en la ubicación deseada dentro de esa hoja.
+						</li>                  
+                    </ul>
+                </div>
+            </div>
+        </div>
+                    
+        <footer>
+            <p>📚 Guía Interactiva de Excel 365</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => section.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+        
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.component-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    if (searchTerm.length > 2) {
+                        card.classList.add('expanded');
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (searchTerm === '') {
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                    card.classList.remove('expanded');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
